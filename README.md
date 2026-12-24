@@ -173,6 +173,22 @@ You can send one or more fields to update:
 
 ---
 
+## API Testing Screenshots
+
+Captured from live HTTP requests against `http://localhost:3000` backed by MongoDB (`studentDB.students`) using a local Python + Playwright HTTP API Client (Postman Desktop was not installed on the test machine).
+
+| Screenshot | Endpoint / Scenario | HTTP Status |
+| --- | --- | --- |
+| [`01_POST_Create.png`](Screenshots/01_POST_Create.png) | `POST /students` — Create Demo Student | `201 Created` |
+| [`02_GET_Read.png`](Screenshots/02_GET_Read.png) | `GET /students` — Retrieve all stored students | `200 OK` |
+| [`03_PUT_Update.png`](Screenshots/03_PUT_Update.png) | `PUT /students/:id` — Update Demo Student (`age`, `branch`) | `200 OK` |
+| [`04_DELETE_Delete.png`](Screenshots/04_DELETE_Delete.png) | `DELETE /students/:id` — Delete Demo Student | `200 OK` |
+| [`05_Invalid_ID.png`](Screenshots/05_Invalid_ID.png) | `PUT` & `DELETE /students/invalid-id-123` — Malformed ObjectId | `400 Bad Request` |
+| [`06_Not_Found.png`](Screenshots/06_Not_Found.png) | `PUT` & `DELETE /students/65f0c1d2e3f4a5b6c7d8e9f0` — Non-existing ID | `404 Not Found` |
+| [`07_Validation_Error.png`](Screenshots/07_Validation_Error.png) | `POST /students` — Missing required fields | `400 Bad Request` |
+
+---
+
 ## GitHub Repository
 
 https://github.com/Utkarshsingh0312/FSD-mt-2-practical.git
